@@ -7,7 +7,7 @@
   <meta name="keywords" content="GUI grounding, vision-language models, test-time scaling, zoom, ZoomClick">
   <title>Zoom in, Click out: Unlocking and Evaluating the Potential of Zooming for GUI Grounding</title>
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
-  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="stylesheet" href="./static/css/index.css?v=20260827i">
   <script defer src="./static/js/index.js"></script>
 </head>
 <body class="site-body">
@@ -29,7 +29,7 @@
 
   <main class="page-shell">
     <header class="hero">
-      <h1><span class="title-main"><span class="title-icon" aria-hidden="true"><svg viewBox="0 0 32 32" role="presentation"><circle cx="13.5" cy="13.5" r="8.5"></circle><path d="m20 20 7 7"></path></svg></span><span>Zoom in, Click out</span></span>:<br>Unlocking and Evaluating the Potential of Zooming for GUI Grounding</h1>
+      <h1><span class="title-main"><span class="title-icon" aria-hidden="true"><svg viewBox="0 0 32 32" role="presentation"><circle cx="13.5" cy="13.5" r="8.5"></circle><path d="m20 20 7 7"></path></svg></span><span class="title-accent">Zoom in, Click out</span></span>:<br><span class="title-subtitle">Unlocking and Evaluating the Potential of Zooming for GUI Grounding</span></h1>
       <div class="authors" aria-label="Authors">
         <a href="https://github.com/zhiyuanjiang04" target="_blank" rel="noreferrer">Zhiyuan Jiang<sup>*</sup></a>
         <a href="https://github.com/shxie2020" target="_blank" rel="noreferrer">Shenghao Xie<sup>*</sup></a>
@@ -39,18 +39,18 @@
         <a href="https://github.com/CharlesQ9" target="_blank" rel="noreferrer">Jiahao Qiu</a>
         <a href="https://siqi-pei.github.io" target="_blank" rel="noreferrer">Siqi Pei</a>
         <a href="https://www.ai.pku.edu.cn/en/info/1462/2126.htm" target="_blank" rel="noreferrer">Lei Ma<sup>†</sup></a>
-        <a href="https://cfcs.pku.edu.cn/english/people/faculty/tiejunhuang/index.htm" target="_blank" rel="noreferrer">Tiejun Huang</a>
+        <a href="https://cfcs.pku.edu.cn/english/people/faculty/tiejunhuang/index.htm" target="_blank" rel="noreferrer">Tiejun Huang<sup>†</sup></a>
         <a href="https://mwang-delta.vercel.app/" target="_blank" rel="noreferrer">Mengdi Wang<sup>†</sup></a>
         <a href="https://github.com/SlongLiu" target="_blank" rel="noreferrer">Shilong Liu<sup>†</sup></a>
       </div>
       <p class="author-note"><sup>*</sup> Equal contribution <span aria-hidden="true">·</span> <sup>†</sup> Corresponding authors</p>
+      <p class="author-affiliations"><sup>1</sup> Xi’an Jiaotong University · <sup>2</sup> Princeton University · <sup>3</sup> Peking University · <sup>4</sup> University of Chinese Academy of Sciences · <sup>5</sup> The University of Hong Kong · <sup>6</sup> Michigan State University</p>
       <div class="hero-actions" aria-label="Project links">
-        <a class="button button-primary" href="./static/files/ZoomClick_EMNLP_26.pdf">Paper <span aria-hidden="true">↗</span></a>
-        <a class="button" href="https://arxiv.org/abs/2512.05941" target="_blank" rel="noreferrer">arXiv <span aria-hidden="true">↗</span></a>
-        <a class="button" href="https://github.com/Princeton-AI2-Lab/ZoomClick" target="_blank" rel="noreferrer">Code <span aria-hidden="true">↗</span></a>
-        <a class="button" href="https://github.com/Princeton-AI2-Lab/ZoomClick/tree/main/GUIZoom-Bench" target="_blank" rel="noreferrer">GUIZoom-Bench <span aria-hidden="true">↗</span></a>
+        <a class="button button-primary" href="./static/files/ZoomClick_EMNLP_26.pdf"><span class="button-icon" aria-hidden="true"><svg viewBox="0 0 24 24" role="presentation"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v5h5M8.5 13h7M8.5 17h5"></path></svg></span>Paper <span aria-hidden="true">↗</span></a>
+        <a class="button button-primary" href="https://arxiv.org/abs/2512.05941" target="_blank" rel="noreferrer"><span class="button-icon" aria-hidden="true"><svg viewBox="0 0 24 24" role="presentation"><path d="M7 5l10 14M17 5L7 19M9 12h6"></path></svg></span>arXiv <span aria-hidden="true">↗</span></a>
+        <a class="button button-primary" href="https://github.com/Princeton-AI2-Lab/ZoomClick" target="_blank" rel="noreferrer"><span class="button-icon" aria-hidden="true"><svg viewBox="0 0 24 24" role="presentation"><path d="M8 8.5 4.5 12 8 15.5M16 8.5l3.5 3.5-3.5 3.5M14 5l-4 14"></path></svg></span>Code <span aria-hidden="true">↗</span></a>
+        <a class="button button-primary" href="https://github.com/Princeton-AI2-Lab/ZoomClick/tree/main/GUIZoom-Bench" target="_blank" rel="noreferrer"><span class="button-icon" aria-hidden="true"><svg viewBox="0 0 24 24" role="presentation"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="M8 9h8M8 13h8M8 17h5"></path></svg></span>GUIZoom-Bench <span aria-hidden="true">↗</span></a>
       </div>
-      <p class="hero-thesis"><strong>ZoomClick</strong> is a training-free method that integrates four key properties of zoom: pre-zoom, depth, shrink size, and minimal crop size. It unlocks zoom's capabilities for dynamic spatial focusing and adaptive context switching.</p>
     </header>
 
     <figure class="figure figure-teaser hero-figure">
@@ -103,17 +103,32 @@
           <p class="section-lede">Existing GUI grounding benchmarks fail to reveal essential shortcomings or model-specific limitations under different zoom conditions. GUIZoom-Bench systematically dissects zoom behavior, exposing failure modes and the adaptability boundaries of different model families.</p>
         </div>
         <div class="category-list" aria-label="GUIZoom-Bench categories">
-          <span>easy-normal</span><span>easy-mislead</span><span>hard-normal</span><span>hard-mislead</span><span>hard-est</span>
+          <div class="category-item">
+            <button class="category-tag" type="button" aria-describedby="easy-normal-description">easy-normal</button>
+            <p class="category-description" id="easy-normal-description">Easy-normal: the target is visually salient and contextually clear; excessive zooming can hurt by unnecessarily discarding useful context.</p>
+          </div>
+          <div class="category-item">
+            <button class="category-tag" type="button" aria-describedby="easy-mislead-description">easy-mislead</button>
+            <p class="category-description" id="easy-mislead-description">Easy-mislead: the model starts correct but becomes wrong after zooming, as distractors grow more salient once global cues vanish.</p>
+          </div>
+          <div class="category-item">
+            <button class="category-tag" type="button" aria-describedby="hard-normal-description">hard-normal</button>
+            <p class="category-description" id="hard-normal-description">Hard-normal: the target is small or visually subtle, initially hard to locate but gradually revealed through zooming.</p>
+          </div>
+          <div class="category-item">
+            <button class="category-tag" type="button" aria-describedby="hard-mislead-description">hard-mislead</button>
+            <p class="category-description" id="hard-mislead-description">Hard-mislead: the scene contains distractors visually similar to the target.</p>
+          </div>
+          <div class="category-item">
+            <button class="category-tag" type="button" aria-describedby="hard-est-description">hard-est</button>
+            <p class="category-description" id="hard-est-description">Hard-est: even repeated zooming fails to clarify the target.</p>
+          </div>
         </div>
       </div>
       <figure class="figure benchmark-figure">
         <img src="./static/images/guizoom-benchmark.png" alt="GUIZoom-Bench curation process and number of samples in five behavior categories" loading="lazy">
         <figcaption>Overview of benchmark design and zoom-depth evaluation. Data organization of GUIZoom-Bench and model accuracy as zoom depth increases.</figcaption>
       </figure>
-      <div class="body-copy benchmark-copy benchmark-copy-wide">
-        <p><strong>Easy-normal</strong>: the target is visually salient and contextually clear; excessive zooming can hurt by unnecessarily discarding useful context. <strong>Easy-mislead</strong>: the model starts correct but becomes wrong after zooming, as distractors grow more salient once global cues vanish.</p>
-        <p><strong>Hard-normal</strong>: the target is small or visually subtle, initially hard to locate but gradually revealed through zooming. <strong>Hard-mislead</strong>: the scene contains distractors visually similar to the target. <strong>Hard-est</strong>: even repeated zooming fails to clarify the target.</p>
-      </div>
       <figure class="figure example-figure">
         <img src="./static/images/guizoom-examples.png" alt="Examples of GUIZoom-Bench zoom behaviors" loading="lazy">
         <figcaption>Data examples of each category in GUIZoom-Bench.</figcaption>
@@ -132,7 +147,7 @@
           <img src="./static/images/accuracy-comparison.png" alt="Accuracy and efficiency comparison showing ZoomClick gains across model scales" loading="lazy">
           <figcaption>Accuracy-efficiency trade-offs without ZoomClick across model scales.</figcaption>
         </figure>
-        <figure class="figure result-figure">
+        <figure class="figure result-figure result-figure-wide">
           <img src="./static/images/accuracy-vs-depth.png" alt="Accuracy comparison with and without ZoomClick across grounding backbones" loading="lazy">
           <figcaption>Accuracy vs. zoom depth across models.</figcaption>
         </figure>
