@@ -6,6 +6,7 @@
   <meta name="description" content="ZoomClick: a training-free test-time zoom prior for fine-grained GUI grounding.">
   <meta name="keywords" content="GUI grounding, vision-language models, test-time scaling, zoom, ZoomClick">
   <title>Zoom in, Click out: Unlocking and Evaluating the Potential of Zooming for GUI Grounding</title>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
   <link rel="stylesheet" href="./static/css/index.css">
   <script defer src="./static/js/index.js"></script>
 </head>
@@ -62,7 +63,7 @@
       <div class="section-kicker">01 / The idea</div>
       <div class="intro-grid">
         <div>
-          <h2 id="abstract-title">Zoom is a strong yet underexplored prior for GUI grounding.</h2>
+          <h2 id="abstract-title">Abstract</h2>
         </div>
         <div class="body-copy">
           <p>Grounding is a fundamental capability for building graphical user interface (GUI) agents. Although existing approaches rely on large-scale bounding box supervision, they still face challenges such as cross-platform generalization, complex layout analysis, and fine-grained element localization.</p>
@@ -78,7 +79,7 @@
 
     <section class="section contributions" aria-labelledby="contributions-title">
       <div class="section-kicker">Highlights</div>
-      <h2 id="contributions-title">ZoomClick and GUIZoom-Bench.</h2>
+      <h2 id="contributions-title">Highlights</h2>
       <div class="contribution-grid">
         <article class="contribution-card">
           <span class="card-number">01</span>
@@ -102,7 +103,7 @@
       <div class="section-kicker">02 / Method</div>
       <div class="section-heading-row">
         <div>
-          <h2 id="method-title">ZoomClick undergoes a three-stage pipeline.</h2>
+          <h2 id="method-title">Method</h2>
           <p class="section-lede">ZoomClick integrates four critical properties of zoom: pre-zoom, depth, shrink size, and minimal crop size. The pipeline specifies when to zoom in, how to zoom, and when to click out.</p>
         </div>
         <div class="method-specs" aria-label="Default method settings">
@@ -127,7 +128,7 @@
       <div class="section-kicker">03 / Benchmark</div>
       <div class="section-heading-row">
         <div>
-          <h2 id="benchmark-title">The potential of zoom is far from saturated.</h2>
+          <h2 id="benchmark-title">GUIZoom-Bench</h2>
           <p class="section-lede">Existing GUI grounding benchmarks fail to reveal essential shortcomings or model-specific limitations under different zoom conditions. GUIZoom-Bench systematically dissects zoom behavior, exposing failure modes and the adaptability boundaries of different model families.</p>
         </div>
         <div class="category-list" aria-label="GUIZoom-Bench categories">
@@ -159,7 +160,7 @@
       <div class="section-kicker">04 / Results</div>
       <div class="section-heading-row">
         <div>
-          <h2 id="results-title">ZoomClick yields consistent and significant improvements.</h2>
+          <h2 id="results-title">Results</h2>
           <p class="section-lede">On multiple mainstream benchmarks, ZoomClick enables state-of-the-art models to achieve substantial breakthroughs, and even allows smaller models to surpass their previously larger counterparts.</p>
         </div>
         <div class="result-callout"><strong>73.1%</strong><span>state-of-the-art performance<br>with UI-Venus-72B on ScreenSpot-Pro</span></div>
@@ -188,7 +189,7 @@
     <section class="section citation-section" id="bibtex" aria-labelledby="bibtex-title">
       <div class="section-kicker">05 / Cite</div>
       <div class="citation-heading">
-        <div><h2 id="bibtex-title">If you find our work helpful, please cite our paper.</h2></div>
+        <div><p class="citation-lede" id="bibtex-title">If you find our work helpful, please cite our paper:</p></div>
         <div class="citation-actions"><button class="button" type="button" id="copy-bibtex">Copy BibTeX</button><span id="copy-status" role="status" aria-live="polite"></span></div>
       </div>
       <pre class="bibtex"><code id="bibtex-text">@misc{jiang2025zoominclickout,
