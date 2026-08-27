@@ -1,17 +1,17 @@
 :root {
-  --ink: #24211f;
-  --muted: #6f6964;
-  --line: #e8e2dc;
+  --ink: #363636;
+  --muted: #4a4a4a;
+  --line: #dbdbdb;
   --paper: #ffffff;
-  --soft: #faf8f6;
-  --soft-warm: #fff7f0;
-  --accent: #b34c2f;
-  --accent-dark: #8f3822;
-  --accent-pale: #f5e5dc;
+  --soft: #ffffff;
+  --soft-warm: #ffffff;
+  --accent: #3273dc;
+  --accent-dark: #2366c5;
+  --accent-pale: #ffffff;
   --max-width: 1180px;
   --reading-width: 980px;
-  --sans: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-  --serif: Georgia, "Times New Roman", Times, serif;
+  --sans: "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --serif: "Google Sans", "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
 }
 
 * {
@@ -40,8 +40,8 @@ img {
 }
 
 a {
-  color: inherit;
-  text-decoration-color: rgba(179, 76, 47, 0.4);
+  color: var(--accent);
+  text-decoration-color: rgba(50, 115, 220, 0.4);
   text-underline-offset: 3px;
 }
 
@@ -50,7 +50,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 3px solid rgba(179, 76, 47, 0.32);
+  outline: 3px solid rgba(50, 115, 220, 0.32);
   outline-offset: 4px;
 }
 
@@ -131,7 +131,7 @@ a:hover {
 }
 
 .hero {
-  max-width: var(--reading-width);
+  max-width: 1100px;
   margin: 0 auto;
   padding: 92px 0 54px;
   text-align: center;
@@ -140,7 +140,7 @@ a:hover {
 .eyebrow,
 .section-kicker {
   margin: 0 0 16px;
-  color: var(--accent);
+  color: #555;
   font-size: 0.73rem;
   font-weight: 800;
   letter-spacing: 0.17em;
@@ -160,7 +160,7 @@ a:hover {
 }
 
 .hero h1 em {
-  color: var(--accent);
+  color: var(--ink);
   font-style: normal;
 }
 
@@ -169,15 +169,16 @@ a:hover {
   flex-wrap: wrap;
   justify-content: center;
   gap: 6px 17px;
-  max-width: 950px;
+  max-width: 1100px;
   margin: 30px auto 0;
-  color: #4f4945;
+  color: var(--muted);
   font-size: 0.95rem;
 }
 
 .authors a {
+  color: var(--accent);
   text-decoration: none;
-  border-bottom: 1px solid rgba(179, 76, 47, 0.24);
+  border-bottom: 1px solid rgba(50, 115, 220, 0.24);
 }
 
 .authors a:hover {
@@ -220,7 +221,7 @@ sup {
   padding: 8px 15px;
   color: var(--ink);
   background: var(--paper);
-  border: 1px solid #d8d0c9;
+  border: 1px solid var(--line);
   border-radius: 999px;
   font: inherit;
   font-size: 0.82rem;
@@ -240,20 +241,20 @@ sup {
 
 .button-primary {
   color: #fff;
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--ink);
+  border-color: var(--ink);
 }
 
 .button-primary:hover {
   color: #fff;
-  background: var(--accent-dark);
-  border-color: var(--accent-dark);
+  background: #000;
+  border-color: #000;
 }
 
 .hero-thesis {
   max-width: 720px;
   margin: 34px auto 0;
-  color: #5d5752;
+  color: var(--muted);
   font-family: var(--serif);
   font-size: 1.13rem;
   line-height: 1.6;
@@ -337,7 +338,7 @@ h3 {
 }
 
 .body-copy {
-  color: #5d5752;
+  color: var(--muted);
 }
 
 .body-copy p,
@@ -359,7 +360,7 @@ h3 {
   grid-template-columns: repeat(3, 1fr);
   gap: 1px;
   margin-top: 54px;
-  background: var(--line);
+  background: var(--paper);
   border: 1px solid var(--line);
 }
 
@@ -371,7 +372,7 @@ h3 {
 }
 
 .stat strong {
-  color: var(--accent);
+  color: var(--ink);
   font-family: var(--serif);
   font-size: 2.05rem;
   font-weight: 600;
@@ -410,14 +411,14 @@ h3 {
 }
 
 .contribution-card:nth-child(2) {
-  background: var(--soft-warm);
+  background: var(--paper);
 }
 
 .card-number,
 .step-index {
   display: block;
   margin-bottom: 35px;
-  color: var(--accent);
+  color: var(--muted);
   font-size: 0.74rem;
   font-weight: 800;
   letter-spacing: 0.13em;
@@ -447,8 +448,8 @@ h3 {
   gap: 9px;
   align-self: end;
   padding: 14px;
-  background: var(--soft-warm);
-  border: 1px solid #f0ddd0;
+  background: var(--paper);
+  border: 1px solid var(--line);
   border-radius: 10px;
 }
 
@@ -459,7 +460,7 @@ h3 {
 }
 
 .method-specs span {
-  color: var(--accent);
+  color: var(--muted);
   font-family: var(--serif);
   font-size: 0.95rem;
 }
@@ -498,7 +499,7 @@ h3 {
 
 .step {
   padding-top: 18px;
-  border-top: 2px solid var(--accent);
+  border-top: 2px solid var(--ink);
 }
 
 .step-index {
@@ -524,8 +525,9 @@ h3 {
 
 .category-list span {
   padding: 6px 10px;
-  color: var(--accent-dark);
-  background: var(--accent-pale);
+  color: var(--muted);
+  background: var(--paper);
+  border: 1px solid var(--line);
   border-radius: 999px;
   font-size: 0.72rem;
   font-weight: 700;
@@ -535,7 +537,7 @@ h3 {
 .benchmark-figure {
   margin-top: 47px;
   padding: 20px;
-  background: #fbfbfb;
+  background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 14px;
 }
@@ -584,11 +586,11 @@ h3 {
   gap: 13px;
   align-self: center;
   padding: 17px 0 17px 23px;
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--ink);
 }
 
 .result-callout strong {
-  color: var(--accent);
+  color: var(--ink);
   font-family: var(--serif);
   font-size: 3rem;
   font-weight: 600;
@@ -642,7 +644,7 @@ h3 {
 }
 
 .result-note strong {
-  color: var(--accent-dark);
+  color: var(--ink);
   font-size: 0.77rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -697,8 +699,8 @@ h3 {
   margin: 32px 0 0;
   padding: 24px;
   overflow: auto;
-  color: #4f4945;
-  background: var(--soft);
+  color: var(--muted);
+  background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 10px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
@@ -710,7 +712,7 @@ h3 {
 
 .site-footer {
   padding: 27px 24px 35px;
-  color: #827a74;
+  color: var(--muted);
   border-top: 1px solid var(--line);
   font-size: 0.75rem;
   line-height: 1.6;
@@ -722,7 +724,7 @@ h3 {
 }
 
 .site-footer a {
-  color: #5d5752;
+  color: var(--accent);
 }
 
 @media (max-width: 899px) {
