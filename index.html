@@ -28,7 +28,7 @@
 
   <main class="page-shell">
     <header class="hero">
-      <p class="eyebrow">EMNLP 2026 · Research Project</p>
+      <p class="eyebrow">ZoomClick · GUI Grounding</p>
       <h1>Zoom in, Click out:<br><em>Unlocking and Evaluating</em> the Potential of Zooming for GUI Grounding</h1>
       <div class="authors" aria-label="Authors">
         <a href="https://github.com/zhiyuanjiang04" target="_blank" rel="noreferrer">Zhiyuan Jiang<sup>*</sup></a>
@@ -50,23 +50,23 @@
         <a class="button" href="https://github.com/Princeton-AI2-Lab/ZoomClick" target="_blank" rel="noreferrer">Code <span aria-hidden="true">↗</span></a>
         <a class="button" href="https://github.com/Princeton-AI2-Lab/ZoomClick/tree/main/GUIZoom-Bench" target="_blank" rel="noreferrer">GUIZoom-Bench <span aria-hidden="true">↗</span></a>
       </div>
-      <p class="hero-thesis"><strong>ZoomClick</strong> is a training-free, test-time zoom prior for fine-grained GUI grounding. It lets existing vision-language models focus, correct, and click with progressively sharper spatial context.</p>
+      <p class="hero-thesis"><strong>ZoomClick</strong> is a training-free method that integrates four key properties of zoom: pre-zoom, depth, shrink size, and minimal crop size. It unlocks zoom's capabilities for dynamic spatial focusing and adaptive context switching.</p>
     </header>
 
     <figure class="figure figure-teaser hero-figure">
       <img src="./static/images/teaser.png" alt="ZoomClick performance on ScreenSpot-Pro and accuracy-efficiency trade-offs across model scales" loading="eager">
-      <figcaption>ZoomClick improves grounding accuracy while preserving a practical computation and cost trade-off across model scales.</figcaption>
+      <figcaption>Left: performance of existing GUI grounding methods on ScreenSpot-Pro. Right: accuracy-efficiency trade-offs without ZoomClick across model scales.</figcaption>
     </figure>
 
     <section class="section intro-section" aria-labelledby="abstract-title">
       <div class="section-kicker">01 / The idea</div>
       <div class="intro-grid">
         <div>
-          <h2 id="abstract-title">Zoom is a strong prior for GUI grounding.</h2>
+          <h2 id="abstract-title">Zoom is a strong yet underexplored prior for GUI grounding.</h2>
         </div>
         <div class="body-copy">
-          <p>Grounding is fundamental to GUI agents, yet fine-grained interface elements remain difficult to localize across platforms, layouts, and resolutions. We investigate <strong>zoom</strong> as an underexplored test-time prior and propose <strong>ZoomClick</strong>, a training-free method that turns zoom into a disciplined search process.</p>
-          <p>By characterizing four properties of zoom&mdash;pre-zoom, depth, shrink size, and minimal crop size&mdash;ZoomClick enables dynamic spatial focusing and adaptive context switching. It boosts both general vision-language and specialized GUI grounding models without parameter updates.</p>
+          <p>Grounding is a fundamental capability for building graphical user interface (GUI) agents. Although existing approaches rely on large-scale bounding box supervision, they still face challenges such as cross-platform generalization, complex layout analysis, and fine-grained element localization.</p>
+          <p>We investigate <strong>zoom</strong> as a strong yet underexplored prior for GUI grounding, and propose a training-free method, <strong>ZoomClick</strong>. By characterizing four key properties of zoom&mdash;pre-zoom, depth, shrink size, and minimal crop size&mdash;we unlock its full capabilities for dynamic spatial focusing and adaptive context switching.</p>
         </div>
       </div>
       <div class="stat-row" aria-label="Key results">
@@ -77,23 +77,23 @@
     </section>
 
     <section class="section contributions" aria-labelledby="contributions-title">
-      <div class="section-kicker">What we contribute</div>
-      <h2 id="contributions-title">A small inference-time prior with a big effect.</h2>
+      <div class="section-kicker">Highlights</div>
+      <h2 id="contributions-title">ZoomClick and GUIZoom-Bench.</h2>
       <div class="contribution-grid">
         <article class="contribution-card">
           <span class="card-number">01</span>
-          <h3>Four zoom properties</h3>
-          <p>Pre-zoom, zoom depth, shrink size, and a minimum crop size expose the full capability of zoom.</p>
+          <h3>ZoomClick</h3>
+          <p>Exploring zooming to dig out more grounding priors of both generalist VLMs and specialized GUI grounding models in a training-free, principled, effective way.</p>
         </article>
         <article class="contribution-card">
           <span class="card-number">02</span>
-          <h3>A three-stage training-free pipeline</h3>
-          <p>ZoomClick decides when to zoom in, how to narrow the view, and when to click out&mdash;all at test time.</p>
+          <h3>GUIZoom-Bench</h3>
+          <p>Evaluating models' zoom capability with explainable standards, supporting future research on zoom-based training and test-time scaling.</p>
         </article>
         <article class="contribution-card">
           <span class="card-number">03</span>
-          <h3>GUIZoom-Bench for zoom adaptability</h3>
-          <p>A behavior-oriented benchmark makes zoom failure modes measurable and interpretable.</p>
+          <h3>Strong performance</h3>
+          <p>With ZoomClick, UI-Venus-72B achieves a 73.1% success rate on ScreenSpot-Pro, establishing a new state-of-the-art performance.</p>
         </article>
       </div>
     </section>
@@ -102,8 +102,8 @@
       <div class="section-kicker">02 / Method</div>
       <div class="section-heading-row">
         <div>
-          <h2 id="method-title">A reliable start, a careful narrow, a clean click.</h2>
-          <p class="section-lede">ZoomClick treats zoom as a sequence of decisions rather than a single crop. The model retains the global image when needed, progressively narrows in original-image coordinates, and stops before context collapses.</p>
+          <h2 id="method-title">ZoomClick undergoes a three-stage pipeline.</h2>
+          <p class="section-lede">ZoomClick integrates four critical properties of zoom: pre-zoom, depth, shrink size, and minimal crop size. The pipeline specifies when to zoom in, how to zoom, and when to click out.</p>
         </div>
         <div class="method-specs" aria-label="Default method settings">
           <div><span>T</span><strong>3</strong><small>iterations</small></div>
@@ -114,12 +114,12 @@
       </div>
       <figure class="figure method-figure">
         <img src="./static/images/zoomclick-method.png" alt="ZoomClick framework showing pre-zoom, iterative narrowing, and final prediction stages" loading="lazy">
-        <figcaption>ZoomClick's three-stage framework: compare global and local predictions, narrow the viewport without coordinate drift, then click out at the right stopping point.</figcaption>
+        <figcaption>Model Framework of ZoomClick. <em>Min_crop_size</em> represents the lower bound of the viewport during Iterative Narrowing.</figcaption>
       </figure>
       <div class="steps-grid">
-        <article class="step"><span class="step-index">01</span><h3>When to zoom in</h3><p>Pre-Zoom compares one global prediction with four local patches. If a local candidate agrees within a pixel-space threshold, it provides a reliable starting point; otherwise the global view is retained.</p></article>
-        <article class="step"><span class="step-index">02</span><h3>How to zoom</h3><p>Each iteration crops directly in the original coordinate system. This avoids iterative drift and keeps the predicted point aligned while the viewport shrinks by a fixed ratio.</p></article>
-        <article class="step"><span class="step-index">03</span><h3>When to click out</h3><p>Zooming terminates when no target is detected, the depth budget is reached, or the crop hits its minimum size. The final prediction is mapped back to the full image.</p></article>
+        <article class="step"><span class="step-index">01</span><h3>When to zoom in</h3><p>ZoomClick begins with a Pre-Zoom that compares a global prediction with four local predictions over a predefined grid. A local candidate becomes the starting point when its distance to the global candidate falls below a threshold.</p></article>
+        <article class="step"><span class="step-index">02</span><h3>How to zoom</h3><p>Each iteration crops a region of the specified shrink size directly in the original coordinate system, preventing iterative drift from relative cropping and avoiding boundary overflow that introduces irrelevant context.</p></article>
+        <article class="step"><span class="step-index">03</span><h3>When to click out</h3><p>Termination occurs when no target is detected, the zoom depth is reached, or the crop hits the minimal size, enabling resolution-adaptive stopping and preventing over-zooming into unrecognizable context.</p></article>
       </div>
     </section>
 
@@ -127,8 +127,8 @@
       <div class="section-kicker">03 / Benchmark</div>
       <div class="section-heading-row">
         <div>
-          <h2 id="benchmark-title">GUIZoom-Bench makes zoom behavior visible.</h2>
-          <p class="section-lede">Existing benchmarks report the final click, but not how a model behaves as its viewport changes. GUIZoom-Bench reorganizes ScreenSpot-Pro samples by first correctness and stability under four rounds of zooming.</p>
+          <h2 id="benchmark-title">The potential of zoom is far from saturated.</h2>
+          <p class="section-lede">Existing GUI grounding benchmarks fail to reveal essential shortcomings or model-specific limitations under different zoom conditions. GUIZoom-Bench systematically dissects zoom behavior, exposing failure modes and the adaptability boundaries of different model families.</p>
         </div>
         <div class="category-list" aria-label="GUIZoom-Bench categories">
           <span>easy-normal</span><span>easy-mislead</span><span>hard-normal</span><span>hard-mislead</span><span>hard-est</span>
@@ -136,22 +136,22 @@
       </div>
       <figure class="figure benchmark-figure">
         <img src="./static/images/guizoom-benchmark.png" alt="GUIZoom-Bench curation process and number of samples in five behavior categories" loading="lazy">
-        <figcaption>Samples are classified by the iteration of first correctness and whether correctness remains stable after subsequent zooming.</figcaption>
+        <figcaption>Overview of benchmark design and zoom-depth evaluation. Data organization of GUIZoom-Bench and model accuracy as zoom depth increases.</figcaption>
       </figure>
       <div class="benchmark-detail-grid">
         <figure class="figure compact-figure">
           <img src="./static/images/curation.png" alt="GUIZoom-Bench curation overview" loading="lazy">
-          <figcaption>From zoom trajectories to interpretable categories.</figcaption>
+          <figcaption>Data examples and organization in GUIZoom-Bench.</figcaption>
         </figure>
         <div class="body-copy benchmark-copy">
           <h3>Difficulty × reliability</h3>
-          <p><strong>Easy-normal</strong> cases are already clear; excessive zoom can discard useful context. <strong>Easy-mislead</strong> cases expose distractors that become salient after zooming.</p>
-          <p><strong>Hard-normal</strong> cases reveal a small or subtle target through zoom. <strong>Hard-mislead</strong> cases contain similar distractors, while <strong>hard-est</strong> cases remain unresolved even after repeated zooming.</p>
+          <p><strong>Easy-normal</strong>: the target is visually salient and contextually clear; excessive zooming can hurt by unnecessarily discarding useful context. <strong>Easy-mislead</strong>: the model starts correct but becomes wrong after zooming, as distractors grow more salient once global cues vanish.</p>
+          <p><strong>Hard-normal</strong>: the target is small or visually subtle, initially hard to locate but gradually revealed through zooming. <strong>Hard-mislead</strong>: the scene contains distractors visually similar to the target. <strong>Hard-est</strong>: even repeated zooming fails to clarify the target.</p>
         </div>
       </div>
       <figure class="figure example-figure">
         <img src="./static/images/guizoom-examples.png" alt="Examples of GUIZoom-Bench zoom behaviors" loading="lazy">
-        <figcaption>Representative GUIZoom-Bench examples span normal, misleading, and unresolved zoom trajectories.</figcaption>
+        <figcaption>Data examples of each category in GUIZoom-Bench.</figcaption>
       </figure>
     </section>
 
@@ -159,28 +159,28 @@
       <div class="section-kicker">04 / Results</div>
       <div class="section-heading-row">
         <div>
-          <h2 id="results-title">Better grounding, better scaling, fewer compromises.</h2>
-          <p class="section-lede">ZoomClick consistently improves strong GUI grounding models and can let smaller backbones surpass their larger counterparts.</p>
+          <h2 id="results-title">ZoomClick yields consistent and significant improvements.</h2>
+          <p class="section-lede">On multiple mainstream benchmarks, ZoomClick enables state-of-the-art models to achieve substantial breakthroughs, and even allows smaller models to surpass their previously larger counterparts.</p>
         </div>
-        <div class="result-callout"><strong>73.1%</strong><span>new ScreenSpot-Pro record<br>with UI-Venus-72B</span></div>
+        <div class="result-callout"><strong>73.1%</strong><span>state-of-the-art performance<br>with UI-Venus-72B on ScreenSpot-Pro</span></div>
       </div>
       <div class="results-grid">
         <figure class="figure result-figure result-figure-wide">
           <img src="./static/images/accuracy-comparison.png" alt="Accuracy and efficiency comparison showing ZoomClick gains across model scales" loading="lazy">
-          <figcaption>ZoomClick improves accuracy while retaining a favorable efficiency and economic cost trade-off.</figcaption>
+          <figcaption>Accuracy-efficiency trade-offs without ZoomClick across model scales.</figcaption>
         </figure>
         <figure class="figure result-figure">
           <img src="./static/images/accuracy-vs-depth.png" alt="Accuracy comparison with and without ZoomClick across grounding backbones" loading="lazy">
-          <figcaption>Accuracy rises across backbones when the same model receives the ZoomClick prior.</figcaption>
+          <figcaption>Accuracy vs. zoom depth across models.</figcaption>
         </figure>
         <div class="result-notes">
-          <div class="result-note"><strong>ScreenSpot-Pro</strong><p>UI-Venus-72B rises to <strong>73.1%</strong> (+19.1% relative); Qwen3-VL-32B gains <strong>+34.4%</strong> relative.</p></div>
-          <div class="result-note"><strong>UI-Vision</strong><p>UI-Venus-72B improves from 25.5% to <strong>42.5%</strong>, a +66.7% relative gain.</p></div>
-          <div class="result-note"><strong>Zoom strategy</strong><p>Two consecutive 1/2 zooms reach <strong>63.9%</strong>, outperforming one 1/4 zoom at 62.1%.</p></div>
+          <div class="result-note"><strong>ScreenSpot-Pro</strong><p>ZoomClick + Qwen3-VL-32B achieves a <strong>34.4%</strong> relative improvement. UI-Venus-72B gains a <strong>19.1%</strong> accuracy improvement and reaches <strong>73.1%</strong>.</p></div>
+          <div class="result-note"><strong>UI-Vision</strong><p>With UI-Venus-72B, ZoomClick raises click accuracy from <strong>25.5%</strong> to <strong>42.5%</strong> (+66.7% relative).</p></div>
+          <div class="result-note"><strong>Zoom strategy</strong><p>Two consecutive 1/2 zooms improve overall accuracy from <strong>62.1%</strong> to <strong>63.9%</strong> compared with a single 1/4 shrink.</p></div>
         </div>
         <figure class="figure result-figure result-figure-wide qualitative-figure">
           <img src="./static/images/qualitative.png" alt="Qualitative GUI grounding results comparing baseline and ZoomClick predictions" loading="lazy">
-          <figcaption>Qualitative examples show ZoomClick correcting coarse or misplaced baseline predictions with focused context.</figcaption>
+          <figcaption>Qualitative results of ZoomClick on ScreenSpot-Pro: deeper zoom resolves errors from earlier depths.</figcaption>
         </figure>
       </div>
     </section>
@@ -188,7 +188,7 @@
     <section class="section citation-section" id="bibtex" aria-labelledby="bibtex-title">
       <div class="section-kicker">05 / Cite</div>
       <div class="citation-heading">
-        <div><h2 id="bibtex-title">If ZoomClick helps your work, please cite us.</h2></div>
+        <div><h2 id="bibtex-title">If you find our work helpful, please cite our paper.</h2></div>
         <div class="citation-actions"><button class="button" type="button" id="copy-bibtex">Copy BibTeX</button><span id="copy-status" role="status" aria-live="polite"></span></div>
       </div>
       <pre class="bibtex"><code id="bibtex-text">@misc{jiang2025zoominclickout,
